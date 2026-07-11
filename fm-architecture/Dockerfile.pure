@@ -1,0 +1,9 @@
+﻿FROM python:3.12-slim
+WORKDIR /app
+COPY fm_engine.py /app/fm_engine.py
+COPY index.html /app/index.html
+EXPOSE 8888
+EXPOSE 8000
+EXPOSE 5000/udp
+ENV PYTHONUNBUFFERED=1
+CMD ["python", "fm_engine.py"]

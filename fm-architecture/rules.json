@@ -1,0 +1,1 @@
+﻿{"TCP": {"8888": {"action": "ALLOW", "scan_payload": true, "max_payload_bytes": 1000, "max_entropy": 6.0, "signatures": ["malicious_string", "drop_database"]}}}

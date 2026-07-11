@@ -1,0 +1,41 @@
+﻿<html><head><title>Immune OT Core</title><style>
+body{{font-family:'Courier New',monospace;background:#020204;color:#39ff14;padding:40px;margin:0;text-shadow:0 0 5px rgba(57,255,20,0.3);}}
+.container{{max-width:1100px;margin:0 auto;background:rgba(8,10,15,0.98);border:2px solid #39ff14;border-radius:12px;box-shadow:0 0 25px rgba(57,255,20,0.25);padding:30px;}}
+h2{{color:#fff;border-bottom:2px dashed #39ff14;padding-bottom:10px;margin-bottom:10px;letter-spacing:2px;animation:pulse 2s infinite;}}
+@keyframes pulse{{0%{{opacity:0.8;}}50%{{opacity:1;}}100%{{opacity:0.8;}} }}
+.node-id{{color:#6c7293;margin-bottom:30px;font-size:12px;}}
+.layout{{display:flex;gap:30px;}}
+.card{{background:#05060a;border:1px solid #1a1d29;border-radius:6px;padding:25px;flex:1;position:relative;}}
+.card::before{{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:#39ff14;}}
+.card.alerting::before{{background:#ff003c;}}
+.card.alerting{{border-color:#ff003c;color:#ff003c;text-shadow:0 0 5px rgba(255,0,60,0.3);}}
+.row{{display:flex;justify-content:space-between;margin:14px 0 4px 0;font-size:15px;font-weight:bold;}}
+.bg{{background:#14161f;height:12px;border-radius:6px;overflow:hidden;border:1px solid #2d3142;}}
+.fill{{height:100%;border-radius:6px;transition:width 0.5s ease;}}
+input,textarea{{width:100%;background:#020203;border:1px solid #39ff14;border-radius:4px;color:#fff;padding:10px;margin:5px 0 14px 0;font-family:monospace;}}
+input:focus,textarea:focus{{outline:none;box-shadow:0 0 8px rgba(57,255,20,0.5);}}
+button{{background:#08090d;border:2px solid #39ff14;color:#39ff14;padding:14px;font-weight:bold;font-family:monospace;cursor:pointer;width:100%;text-transform:uppercase;letter-spacing:1px;}}
+button:hover{{background:#39ff14;color:#000;box-shadow:0 0 15px rgba(57,255,20,0.6);}}
+.sec{{border-color:#ff003c;color:#ff003c;margin-top:12px;}}
+.sec:hover{{background:#ff003c;color:#000;box-shadow:0 0 15px rgba(255,0,60,0.6);}}
+.status-tag{{display:inline-block;padding:4px 8px;background:rgba(57,255,20,0.1);border:1px solid #39ff14;font-size:12px;border-radius:4px;}}
+.status-tag.active{{background:rgba(255,0,60,0.1);border-color:#ff003c;color:#ff003c;animation:blink 1s infinite;}}
+@keyframes blink{{0%{{opacity:0.4;}}50%{{opacity:1;}}100%{{opacity:0.4;}}}}
+</style></head><body><div class="container">
+<h2>⚡ ULTRA-DETERMINISTIC SECURITY MESH PERIMETER</h2>
+<div class="node-id">ISOLATED_NODE_ID: {node_identity} | DISCOVERED_MESH_PEERS: {peer_count} | LICENSED_TIER: PRO_EDGE | STATUS: <span class="{status_class}">{status_text}</span></div>
+<div class="layout"><div class="card {card_alert_class}"><h3>Telemetry Control Matrices</h3>
+<div class="row"><span>Passed Operational Frames</span><b>{clean_forwards}</b></div>
+<div class="bg"><div class="fill" style="width:{p_clean}%;background:#39ff14;box-shadow:0 0 8px #39ff14;"></div></div>
+<div class="row"><span>Active Decoy Interceptions</span><b>{honeypot_hijacks}</b></div>
+<div class="bg"><div class="fill" style="width:{p_honeypot}%;background:#ffb700;box-shadow:0 0 8px #ffb700;"></div></div>
+<div class="row"><span>Persistent Device Blocks</span><b>{total_bans}</b></div>
+<div class="bg"><div class="fill" style="width:{p_bans}%;background:#ff003c;box-shadow:0 0 8px #ff003c;"></div></div></div>
+<div class="card"><h3>Profile Matrix Constraints</h3>
+<form action="/update-rules" method="POST">
+<label>Max Binary Frame Allocation (Bytes)</label><input type="number" name="max_bytes" value="{max_payload_bytes}">
+<label>Max Rolling Shannon Entropy</label><input type="text" name="max_entropy" value="{max_entropy}">
+<label>Protected Modbus Coils / Rules</label><textarea name="signatures" style="height:60px;">{sig_box}</textarea>
+<button type="submit">Commit Configuration Profiles</button></form>
+<form action="/update-rules" method="POST"><input type="hidden" name="clear_bans" value="1"><button type="submit" class="sec">Flush Permanent Ban Tables</button></form>
+</div></div></div></body></html>
