@@ -1,4 +1,0 @@
-2222
-9999
-/admin/config.json
-/secret_key.txt
